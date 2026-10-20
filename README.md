@@ -1,11 +1,29 @@
-# chart_ml_v4 — 미국 주식 5분봉 ML 예측 모델
+# chart_ml_v4 - 미국 주식 5분봉 ML 예측 모델
 
 XGBoost + 1D CNN 앙상블 기반 5분봉 방향 예측 모델.  
 47개 종목, 거시지표 + 섹터 더미 + 상호작용 피처를 활용해 다음 봉의 상승/하락/횡보를 예측한다.
 
+## 폴더 구조
+
+```
+chart_ml_v4/
+├── data_pipeline_5m.py   # 데이터 수집 & 피처 생성
+├── train_model.py        # XGBoost + CNN + Optuna 학습
+├── predict.py            # 실시간 예측 (단일 종목)
+├── visualize_model.py    # 학습 결과 시각화 (백테스트 리포트)
+├── visualize_predict.py  # 예측 차트 시각화
+├── output/               # CSV, CNN 시퀀스 (.npy)
+└── models/               # 저장된 모델 파일
+    ├── chart_model.json       # XGBoost 분류 모델
+    ├── chart_model_reg.json   # XGBoost 회귀 모델 (변동폭 예측)
+    ├── cnn_model.pt           # 1D CNN 모델
+    ├── feature_list.txt       # 피처 목록
+    ├── label_classes.json     # 라벨 클래스
+    └── best_params.json       # Optuna 최적 파라미터
+```
 ---
 
-## 성능 요약 (v4 최신)
+## 성능 요약 (v4)
 
 | 지표 | 값 |
 |------|-----|
@@ -18,18 +36,6 @@ XGBoost + 1D CNN 앙상블 기반 5분봉 방향 예측 모델.
 | Buy & Hold | +6.77% |
 
 > 백테스트 기간 약 12 영업일 (Yahoo Finance 5분봉 최대 60일 기준, 테스트셋 20%)
-
-### 실전 수익률 추정 (1억 기준, 하루 2~3신호 선택)
-
-| 시나리오 | 12일 수익 | 연환산 |
-|----------|-----------|--------|
-| 낙관적 | 2,000~3,000만원 | ~300% |
-| 현실적 | 1,000~1,500만원 | ~150% |
-| 보수적 | 500~800만원 | ~80% |
-
-> 슬리피지/과적합 감안 50% 할인 적용. 증권사 API 자동매매 시 백테스트 수치에 가까워질 수 있음.
-
----
 
 ## 피처 중요도 Top 15 (최신)
 
@@ -62,24 +68,7 @@ XGBoost + 1D CNN 앙상블 기반 5분봉 방향 예측 모델.
 
 ---
 
-## 폴더 구조
 
-```
-chart_ml_v4/
-├── data_pipeline_5m.py   # 데이터 수집 & 피처 생성
-├── train_model.py        # XGBoost + CNN + Optuna 학습
-├── predict.py            # 실시간 예측 (단일 종목)
-├── visualize_model.py    # 학습 결과 시각화 (백테스트 리포트)
-├── visualize_predict.py  # 예측 차트 시각화
-├── output/               # CSV, CNN 시퀀스 (.npy)
-└── models/               # 저장된 모델 파일
-    ├── chart_model.json       # XGBoost 분류 모델
-    ├── chart_model_reg.json   # XGBoost 회귀 모델 (변동폭 예측)
-    ├── cnn_model.pt           # 1D CNN 모델
-    ├── feature_list.txt       # 피처 목록
-    ├── label_classes.json     # 라벨 클래스
-    └── best_params.json       # Optuna 최적 파라미터
-```
 
 ---
 
